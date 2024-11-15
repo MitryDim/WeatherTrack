@@ -19,6 +19,8 @@ services:
       - database
     environment:
       - K6_HOST=http://host.docker.internal:3000/weather
+    profiles:
+      - k6
 
 secrets:
   postgres_password:
