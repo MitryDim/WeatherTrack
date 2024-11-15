@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_USER: WeatherTrack
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
-      POSTGRES_DB: WeatherTrack
+      POSTGRES_DB: weather
     secrets:
       - postgres_password
 

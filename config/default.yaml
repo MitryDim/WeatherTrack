@@ -5,6 +5,6 @@ logLevel: 'debug'
 database:
   user: WeatherTrack
   host: localhost
-  database: WeatherTrack
+  database: weather
   password: mysecretpassword
   port: 5432
