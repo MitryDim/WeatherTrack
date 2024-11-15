@@ -14,7 +14,7 @@ services:
     image: grafana/k6
     volumes:
       - ./scripts:/scripts
-    entrypoint: ["k6", "run", "/scripts/test.js"]
+    entrypoint: ["k6", "run", "/scripts/benchmark.js"]
     depends_on:
       - database
     environment:
