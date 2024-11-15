@@ -18,7 +18,7 @@ export default function () {
     location: "Paris",
     temperature: 20,
     humidity: 50,
-    timestamp: "2023-10-01T10:00:00Z",
+    date: "2023-10-01T10:00:00Z",
   });
   let params = { headers: { "Content-Type": "application/json" } };
   let res = http.post(`${__ENV.K6_HOST}/data`, payload, params);

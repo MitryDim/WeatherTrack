@@ -18,7 +18,7 @@ services:
     depends_on:
       - database
     environment:
-      - K6_HOST=http://localhost:3000
+      - K6_HOST=http://host.docker.internal:3000/weather
 
 secrets:
   postgres_password:
