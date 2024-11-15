@@ -11,7 +11,7 @@ services:
       - postgres_password
 
   k6:
-    image: loadimpact/k6
+    image: grafana/k6
     volumes:
       - ./scripts:/scripts
     entrypoint: ["k6", "run", "/scripts/test.js"]
