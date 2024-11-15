@@ -5,5 +5,21 @@ services:
       - 5432:5432
     environment:
       POSTGRES_USER: WeatherTrack
-      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
       POSTGRES_DB: WeatherTrack
+    secrets:
+      - postgres_password
+
+  k6:
+    image: loadimpact/k6
+    volumes:
+      - ./scripts:/scripts
+    entrypoint: ["k6", "run", "/scripts/test.js"]
+    depends_on:
+      - database
+    environment:
+      - K6_HOST=http://localhost:3000
+
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password.txt
