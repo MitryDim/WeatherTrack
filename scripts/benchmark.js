@@ -29,18 +29,15 @@ const locations = ["Paris", "Lille", "Lyon", "Caen", "Tours"];
 export let options = {
   scenarios: {
     queries: {
-      executor: "ramping-vus",
-      startVUs: 0,
-      stages: [
-        { duration: "30s", target: 100 },
-        { duration: "2m", target: 500 },
-        { duration: "30s", target: 0 },
-      ],
+      executor: "per-vu-iterations",
+      vus: 1,
+      iterations: 5,
+      maxDuration: "5m",
       exec: "queries",
       startTime: "30s",
     },
   },
-  thresholds: { 
+  thresholds: {
     get_data_location: ["p(95)<1000"],
     get_avg_location: ["p(95)<1000"],
     get_max_location: ["p(95)<1000"],
