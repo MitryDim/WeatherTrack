@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { number, z } from 'zod';
 
 export const WeatherDataSchema = z.object({
   location: z.string(),
@@ -12,6 +12,8 @@ export type WeatherData = z.infer<typeof WeatherDataSchema>;
 export const WeatherFilterSchema = z.object({
   from: z.coerce.date().optional(),
   to: z.coerce.date().optional(),
+  page: z.coerce.number().optional(),
+  pageSize: z.coerce.number().optional()
 });
 
 export type WeatherFilter = z.infer<typeof WeatherFilterSchema>;

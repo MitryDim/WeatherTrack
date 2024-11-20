@@ -34,7 +34,7 @@ export let options = {
       iterations: 5,
       maxDuration: "5m",
       exec: "queries",
-      startTime: "30s",
+      startTime: "3s",
     },
   },
   thresholds: {

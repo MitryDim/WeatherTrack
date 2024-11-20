@@ -2,7 +2,7 @@ const locations = ["Paris", "Lille", "Lyon", "Caen", "Tours"];
 const insertedLocations = new Set();
 
 async function insertData() {
-  for (let i = 0; i < 10000; i++) {
+  for (let i = 0; i < 100000; i++) {
     const location = locations[Math.floor(Math.random() * locations.length)];
     const randomYear = Math.floor(Math.random() * 50) + 1970;
     const randomMonth = Math.floor(Math.random() * 12);

@@ -1,6 +1,5 @@
-import repositoryInstance, { WeatherDataRepository } from './repository.js';
-import { WeatherData, WeatherFilter } from './dto.js';
-import dayjs from 'dayjs';
+import repositoryInstance, { WeatherDataRepository } from "./repository.js";
+import { WeatherData, WeatherFilter } from "./dto.js";
 
 export class WeatherService {
   private weatherRepository: WeatherDataRepository;
@@ -13,64 +12,61 @@ export class WeatherService {
   }
 
   async getData(location: string, options: WeatherFilter) {
-    const { from, to } = options;
+    const { from, to, page = 1, pageSize = 10 } = options;
     const data = await this.weatherRepository.getWeatherDataByLocation(
-      location
+      location,
+      from,
+      to,
+      page,
+      pageSize
     );
     if (data === null) {
       return null;
     }
-    return data.filter((datum) => {
-      if (
-        from &&
-        (dayjs(from).isAfter(datum.date) || dayjs(from).isSame(datum.date))
-      ) {
-        return false;
-      }
-      if (to && dayjs(to).isBefore(datum.date)) {
-        return false;
-      }
-      return true;
-    });
+    return data;
   }
 
   async getMean(location: string, options: WeatherFilter) {
-    const data = await this.getData(location, options);
+    const { from, to } = options;
+    const data = await this.weatherRepository.getMeanTemperature(
+      location,
+      from,
+      to
+    );
     if (data === null) {
       return null;
     }
-    const mean =
-      data
-        .map((datum) => datum.temperature)
-        .reduce((acc, current) => acc + current, 0.0) / data.length;
-
-    return mean;
+    return data;
   }
 
   async getMax(location: string, options: WeatherFilter) {
-    const data = await this.getData(location, options);
+    const { from, to } = options;
+    const data = await this.weatherRepository.getMaxTemperature(
+      location,
+      from,
+      to
+    );
 
     if (data === null) {
       return null;
     }
-    const mean = data
-      .map((datum) => datum.temperature)
-      .reduce((acc, current) => Math.max(acc, current), data[0].temperature);
 
-    return mean;
+    return data;
   }
 
   async getMin(location: string, options: WeatherFilter) {
-    const data = await this.getData(location, options);
+    const { from, to } = options;
+    const data = await this.weatherRepository.getMinTemperature(
+      location,
+      from,
+      to
+    );
 
     if (data === null) {
       return null;
     }
-    const mean = data
-      .map((datum) => datum.temperature)
-      .reduce((acc, current) => Math.min(acc, current), data[0].temperature);
 
-    return mean;
+    return data;
   }
 }
 

@@ -1,13 +1,13 @@
-import express from 'express';
-import { validateRequest } from 'zod-express-middleware';
-import { WeatherData, WeatherDataSchema, WeatherFilterSchema } from './dto.js';
-import WeatherService from './service.js';
-import logger from '../logger.js';
+import express from "express";
+import { validateRequest } from "zod-express-middleware";
+import { WeatherData, WeatherDataSchema, WeatherFilterSchema } from "./dto.js";
+import WeatherService from "./service.js";
+import logger from "../logger.js";
 
 const router = express();
 
 router.post(
-  '/data',
+  "/data",
   validateRequest({ body: WeatherDataSchema }),
   async (req, res) => {
     const data: WeatherData = req.body;
@@ -23,7 +23,7 @@ router.post(
 );
 
 router.get(
-  '/data/:location',
+  "/data/:location",
   validateRequest({ query: WeatherFilterSchema }),
   async (req, res) => {
     const { location } = req.params;
@@ -39,7 +39,7 @@ router.get(
 );
 
 router.get(
-  '/avg/:location',
+  "/avg/:location",
   validateRequest({ query: WeatherFilterSchema }),
   async (req, res) => {
     const { location } = req.params;
@@ -55,7 +55,7 @@ router.get(
 );
 
 router.get(
-  '/max/:location',
+  "/max/:location",
   validateRequest({ query: WeatherFilterSchema }),
   async (req, res) => {
     const { location } = req.params;
@@ -71,7 +71,7 @@ router.get(
 );
 
 router.get(
-  '/min/:location',
+  "/min/:location",
   validateRequest({ query: WeatherFilterSchema }),
   async (req, res) => {
     const { location } = req.params;
