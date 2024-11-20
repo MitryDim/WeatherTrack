@@ -1,5 +1,4 @@
 # WeatherTrack Pro Backend
-
 This is the core backend of WeatherTrack Pro application.
 
 This project is responsible for storing and exposing weather data as well as producing different data analysis.
@@ -24,7 +23,7 @@ Configuration settings can be set per environment under the `/config` directory.
 
 ### Data management
 
-This route is not publicly exposed and is used only by the internal robots responsible for retreiving and uploading weather data.
+This route is not publicly exposed and is used only by the internal robots responsible for retrieving and uploading weather data.
 
 - `POST` `/weather/data`
 
@@ -47,8 +46,10 @@ This route is not publicly exposed and is used only by the internal robots respo
 
   - from: Date (optional)
   - to: Date (optional)
+  - page: Number (optional)
+  - pageSize: Number (optional)
 
-  examlple query:
+  example query:
 
   ```sh
   curl localhost:3000/weather/data/Lyon\?from=2023-12-22\&to=2023-12-25
@@ -82,7 +83,7 @@ This route is not publicly exposed and is used only by the internal robots respo
   - from: Date (optional)
   - to: Date (optional)
 
-  examlple query:
+  example query:
 
   ```sh
   curl localhost:3000/weather/avg/Lyon?from=2023-12-22&to=2023-12-25
@@ -101,7 +102,7 @@ This route is not publicly exposed and is used only by the internal robots respo
   - from: Date (optional)
   - to: Date (optional)
 
-  examlple query:
+  example query:
 
   ```sh
   curl localhost:3000/weather/max/Lyon?from=2023-12-22
@@ -120,7 +121,7 @@ This route is not publicly exposed and is used only by the internal robots respo
   - from: Date (optional)
   - to: Date (optional)
 
-  examlple query:
+  example query:
 
   ```sh
   curl localhost:3000/weather/min/Lyon\?to=2023-12-25
@@ -134,14 +135,54 @@ This route is not publicly exposed and is used only by the internal robots respo
 
 ## Locally running infrastructure dependencies
 
-### `postgres:16`
+We use `docker-compose` to manage our infrastructure dependencies, including `k6` for performance testing.
+
+### Docker Compose Configuration
+
+```yaml
+services:
+  database:
+    image: "postgres:latest"
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: WeatherTrack
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_DB: WeatherTrack
+    secrets:
+      - postgres_password
+
+  k6:
+    image: grafana/k6
+    volumes:
+      - ./scripts:/scripts
+    entrypoint: ["k6", "run", "/scripts/benchmark.js"]
+    depends_on:
+      - database
+    environment:
+      - K6_HOST=http://host.docker.internal:3000/weather
+    profiles:
+      - k6
+
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password.txt
+```
+
+### `postgres`
+
+Ensure you set the PostgreSQL password in the `/secrets` directory.
+
+### `k6` for performance testing
+
+We use `k6` for performance testing. The test scripts are located in the `/scripts` directory. 
+
+### Data Insertion
+
+To insert test data (100,000 records) for performance testing, use the `insertion.js` script located in the `/scripts` directory.
+
+### Run docker compose
 
 ```sh
-docker run --name weather-db \
- -e POSTGRES_USER=WeatherTrack \
- -e POSTGRES_PASSWORD=mysecretpassword \
- -e POSTGRES_DB=WeatherTrack \
- -p 5432:5432 \
- -d \
- postgres:16-alpine
+docker-compose --profile k6 up -d 
 ```
