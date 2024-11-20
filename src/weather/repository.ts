@@ -169,6 +169,7 @@ export class WeatherDataRepository {
     const result: pg.QueryResult = await this.pool.query(query);
     return result.rows as WeatherData[];
   }
+  
 }
 
 export default new WeatherDataRepository();
