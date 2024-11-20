@@ -1,4 +1,5 @@
 # WeatherTrack Pro Backend
+
 This is the core backend of WeatherTrack Pro application.
 
 This project is responsible for storing and exposing weather data as well as producing different data analysis.
@@ -27,7 +28,7 @@ This route is not publicly exposed and is used only by the internal robots respo
 
 - `POST` `/weather/data`
 
-  body example:
+  <ins>Body example :</ins>
 
   ```json
   {
@@ -42,20 +43,20 @@ This route is not publicly exposed and is used only by the internal robots respo
 
 - `GET` `/weather/data/:location`
 
-  query parameters:
+  <ins>Query parameters :</ins>
 
   - from: Date (optional)
   - to: Date (optional)
   - page: Number (optional)
   - pageSize: Number (optional)
 
-  example query:
+  Example query:
 
   ```sh
   curl localhost:3000/weather/data/Lyon\?from=2023-12-22\&to=2023-12-25
   ```
 
-  response example:
+  <ins>Response example : </ins>
 
   ```json
   [
@@ -78,18 +79,18 @@ This route is not publicly exposed and is used only by the internal robots respo
 
 - `GET` `/weather/avg/:location`
 
-  query parameters:
+  <ins>Query parameters : </ins>
 
   - from: Date (optional)
   - to: Date (optional)
 
-  example query:
+  Example query:
 
   ```sh
   curl localhost:3000/weather/avg/Lyon?from=2023-12-22&to=2023-12-25
   ```
 
-  response example:
+  <ins>Response example : </ins>
 
   ```json
   { "avg": 24.166666666666668 }
@@ -97,18 +98,18 @@ This route is not publicly exposed and is used only by the internal robots respo
 
 - `GET` `/weather/max/:location`
 
-  query parameters:
+  <ins>Query parameters : </ins>
 
   - from: Date (optional)
   - to: Date (optional)
 
-  example query:
+  Example query :
 
   ```sh
   curl localhost:3000/weather/max/Lyon?from=2023-12-22
   ```
 
-  response example:
+  <ins>Response example : </ins>
 
   ```json
   { "max": 27 }
@@ -116,18 +117,18 @@ This route is not publicly exposed and is used only by the internal robots respo
 
 - `GET` `/weather/min/:location`
 
-  query parameters:
+  <ins>Query parameters : </ins>
 
   - from: Date (optional)
   - to: Date (optional)
 
-  example query:
+  Example query :
 
   ```sh
   curl localhost:3000/weather/min/Lyon\?to=2023-12-25
   ```
 
-  response example:
+  <ins>Response example : </ins>
 
   ```json
   { "min": 23 }
@@ -169,13 +170,13 @@ secrets:
     file: ./secrets/postgres_password.txt
 ```
 
-### `postgres`
+### `Postgres`
 
 Ensure you set the PostgreSQL password in the `/secrets` directory.
 
 ### `k6` for performance testing
 
-We use `k6` for performance testing. The test scripts are located in the `/scripts` directory. 
+We use `k6` for performance testing. The test scripts are located in the `/scripts` directory.
 
 ### Data Insertion
 
@@ -184,5 +185,5 @@ To insert test data (100,000 records) for performance testing, use the `insertio
 ### Run docker compose
 
 ```sh
-docker-compose --profile k6 up -d 
+docker-compose --profile k6 up -d
 ```
