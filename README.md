@@ -187,3 +187,6 @@ To insert test data (100,000 records) for performance testing, use the `insertio
 ```sh
 docker-compose --profile k6 up -d
 ```
+
+Contribute MitryDim & Val
+
